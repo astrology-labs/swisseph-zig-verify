@@ -1,0 +1,49 @@
+-b1.1.2000 -p0 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p1 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p2 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p3 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p4 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p5 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p6 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p7 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p8 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p9 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p10 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p11 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p12 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p13 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p14 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p15 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p16 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p17 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p18 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p19 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p20 -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -pm -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -pt -fPLBRS -g, -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRSdg -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRSA -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRSQ -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRSs -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -g; -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -g -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -ut -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -ut12:30 -edir../ephe
+-bj2451545.0 -p0 -fPLBRS -head -edir../ephe
+-bj2451545.0 -p1 -fPLBRS -head -edir../ephe
+-bj2451545.0 -p3 -fPLBRS -head -edir../ephe
+-bj2451545.0 -p5 -fPLBRS -head -edir../ephe
+-bj2451545.0 -p9 -fPLBRS -head -edir../ephe
+-b1.1.2000 -p0 -fPLB -head -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -true -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -noaberr -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -nonut -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -j2000 -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -speed -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -hel -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -bary -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -icrs -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -emos -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -eswe -edir../ephe
+-b1.1.2000 -p0 -fPLBRS -head -edir../ephe -n2 -s10
