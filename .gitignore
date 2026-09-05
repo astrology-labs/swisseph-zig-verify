@@ -3,3 +3,4 @@ corpora/
 .zig-cache/
 zig-out/
 /tmp/
+fict_fixtures/
