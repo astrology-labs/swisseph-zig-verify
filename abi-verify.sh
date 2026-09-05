@@ -53,7 +53,7 @@ cd "$UPSTREAM"
 if [ ! -e libswe.a ]; then make libswe.a 2>/dev/null || true; fi
 cc -I. /tmp/abi_compare_verify.c libswe.a -lm -o /tmp/abi_c 2>&1
 cd - > /dev/null
-cc -I"$UPSTREAM/include" -I"$UPSTREAM" /tmp/abi_compare_verify.c "$ZIG_LIB" -L"$ZIGREPO/zig-out/lib" -lm -o /tmp/abi_z 2>&1
+cc -I"$UPSTREAM/include" -I"$UPSTREAM" /tmp/abi_compare_verify.c "$ZIG_LIB" -L"$ZIGREPO/zig-out/lib" -Wl,-rpath,"$ZIGREPO/zig-out/lib" -lm -o /tmp/abi_z 2>&1
 /tmp/abi_c > /tmp/abi_c_out.txt
 /tmp/abi_z > /tmp/abi_z_out.txt
 if diff -u /tmp/abi_c_out.txt /tmp/abi_z_out.txt; then

@@ -23,7 +23,7 @@ tools: oracles
 	@./tools_verify.sh --zig=$(ZIGREPO) --upstream=$(UPSTREAM)
 
 thread-safety:
-	@cd $(ZIGREPO) && zig test verify/concurrent/thread_safety_test.zig --dep sweph --dep swephlib --dep deltat --dep swisseph 2>&1 | tail -3
+	@cd $(ZIGREPO) && zig build test 2>&1 | tail -2; echo "thread-safety: unit + concurrent tests via zig build test"
 
 clean:
 	@rm -rf corpora /tmp/verify_oracles_built /tmp/sv_*.o /tmp/tv_*
