@@ -5,8 +5,8 @@
 #   ./verify.sh [--upstream=../swisseph] [--zig=../swisseph-zig] [--ephe=../swisseph/ephe]
 #
 # Builds C oracles (-ffp-contract=off) from the upstream C sources,
-# generates 21 corpora, then runs zig-difftest against each.
-# Gate: 0 failures on all 21.
+# generates 22 corpora, then runs zig-difftest against each.
+# Gate: 0 failures on all 22.
 #
 # Ephe-path note: the C oracles hardcode swe_set_ephe_path("../ephe") and
 # the JPL corpus lines embed "../ephe/*.eph" (both relative to the CWD the
@@ -101,6 +101,13 @@ $CC oracle/oracle_swecalc.c corpora/sweph.o corpora/swejpl.o corpora/swemplan.o 
 $CC oracle/oracle_jpl.c corpora/sweph.o corpora/swejpl.o corpora/swemplan.o corpora/swemmoon.o corpora/swephlib.o corpora/swedate.o corpora/swehouse.o -lm -o corpora/oracle_jpl
 ./corpora/oracle_jpl > corpora/jpl_corpus.txt
 
+# --- JPLHOR nutation with LOADED EOP tables (dpsi/deps applicator) ---
+# Companion to the nutation corpus, which excludes SEFLG_JPLHOR. Preloads
+# real EOP via swe_set_jpl_file (de406/de441 + eop_*.txt under ../ephe);
+# fails loudly when unavailable so coverage can never silently vanish.
+$CC oracle/oracle_nut_eop.c corpora/sweph.o corpora/swejpl.o corpora/swemplan.o corpora/swemmoon.o corpora/swephlib.o corpora/swedate.o corpora/swehouse.o -lm -o corpora/oracle_nut_eop
+./corpora/oracle_nut_eop > corpora/nut_eop_corpus.txt
+
 # --- fixstar (sefstars.txt load + swe_fixstar2* + magnitudes) ---
 $CC oracle/oracle_fixstar.c corpora/sweph.o corpora/swejpl.o corpora/swemplan.o corpora/swemmoon.o corpora/swephlib.o corpora/swedate.o corpora/swehouse.o -lm -o corpora/oracle_fixstar
 ./corpora/oracle_fixstar > corpora/fixstar_corpus.txt
@@ -179,7 +186,7 @@ $CC oracle/oracle_plmoon.c corpora/sweph.o corpora/swejpl.o corpora/swemplan.o c
 # --- build and differential-test the Zig port ---
 echo "==> Running zig-difftest (0 failures required)"
 FAILS=0
-for corpus_file in corpora/oracle_output.txt corpora/oracle_deltat_output.txt corpora/house_corpus_esc.txt corpora/moon_corpus.txt corpora/plan_corpus.txt corpora/nut_corpus.txt corpora/swecalc_corpus.txt corpora/sid_corpus.txt corpora/topo_corpus.txt corpora/fict_corpus.txt corpora/interp_corpus.txt corpora/jpl_corpus.txt corpora/fixstar_corpus.txt corpora/swecl_corpus.txt corpora/pheno_corpus.txt corpora/rise_corpus.txt corpora/hel_corpus.txt corpora/osc_corpus.txt corpora/ecl_corpus.txt corpora/ast_corpus.txt corpora/plmoon_corpus.txt; do
+for corpus_file in corpora/oracle_output.txt corpora/oracle_deltat_output.txt corpora/house_corpus_esc.txt corpora/moon_corpus.txt corpora/plan_corpus.txt corpora/nut_corpus.txt corpora/nut_eop_corpus.txt corpora/swecalc_corpus.txt corpora/sid_corpus.txt corpora/topo_corpus.txt corpora/fict_corpus.txt corpora/interp_corpus.txt corpora/jpl_corpus.txt corpora/fixstar_corpus.txt corpora/swecl_corpus.txt corpora/pheno_corpus.txt corpora/rise_corpus.txt corpora/hel_corpus.txt corpora/osc_corpus.txt corpora/ecl_corpus.txt corpora/ast_corpus.txt corpora/plmoon_corpus.txt; do
   cname=$(basename "$corpus_file")
   result=$("$ZIG_DIFFTEST" "$corpus_file" 2>&1 | tail -1)
   echo "  $cname: $result"
@@ -187,7 +194,7 @@ for corpus_file in corpora/oracle_output.txt corpora/oracle_deltat_output.txt co
 done
 
 if [ "$FAILS" -eq 0 ]; then
-  echo "=== verify.sh PASS: 21 corpora, 0 failures ==="
+  echo "=== verify.sh PASS: 22 corpora, 0 failures ==="
 else
   echo "=== verify.sh FAIL: $FAILS corpora with failures ==="
   exit 1

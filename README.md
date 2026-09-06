@@ -26,7 +26,7 @@ wget https://www.astro.com/ftp/swisseph/ephe/semo_18.se1
 
 ```sh
 cd swisseph-zig-verify
-make verify   # 21 corpora, 4.4M cases, 0 failures required
+make verify   # 22 corpora, 4.4M cases, 0 failures required
 make abi      # 107 C-ABI symbols parity
 make tools    # 4 CLI tools, byte-exact vs C oracles
 make thread-safety  # concurrent swe_calc race test
