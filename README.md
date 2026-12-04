@@ -1,6 +1,6 @@
 # swisseph-zig-verify
 
-Verification gate for [swisseph-zig](https://github.com/mshafiee/swisseph-zig).
+Verification gate for [swisseph-zig](https://github.com/astrology-labs/swisseph-zig).
 
 Holds the C oracle harnesses, corpus generators, and verification scripts
 that prove bit-for-bit parity between the Zig port and the upstream C library.
@@ -9,9 +9,9 @@ that prove bit-for-bit parity between the Zig port and the upstream C library.
 
 1. Clone both repos side by side:
 ```sh
-git clone https://github.com/mshafiee/swisseph
-git clone https://github.com/mshafiee/swisseph-zig
-git clone https://github.com/mshafiee/swisseph-zig-verify
+git clone https://github.com/astrology-labs/swisseph
+git clone https://github.com/astrology-labs/swisseph-zig
+git clone https://github.com/astrology-labs/swisseph-zig-verify
 ```
 
 2. Download ephemeris data files (see [swisseph-zig/docs/data-files.md]):
